@@ -10,12 +10,20 @@ a.navbar-brand {
 /* Provide sufficient contrast against white background */
 a {
   color: #0366d6;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
 }
 
 .btn-primary {
-  color: #fff;
-  background-color: #1b6ec2;
-  border-color: #1861ac;
+  --bs-btn-bg: #1b6ec2;
+  --bs-btn-border-color: #1861ac;
+  --bs-btn-hover-bg: #175da4;
+  --bs-btn-hover-border-color: #15569a;
+  --bs-btn-active-bg: #15569a;
+  --bs-btn-active-border-color: #145091;
 }
 
 .nav-pills .nav-link.active, .nav-pills .show > .nav-link {
@@ -77,6 +85,25 @@ body {
 
 .fa-star {
     cursor: pointer;
+}
+
+/* Bootstrap 5 dropped card-columns, so lay the cards out here */
+.card-columns {
+    column-count: 1;
+    column-gap: 1.25rem;
+}
+
+@media (min-width: 576px) {
+    .card-columns {
+        column-count: 3;
+    }
+}
+
+.card-columns .card {
+    display: inline-block;
+    width: 100%;
+    margin-bottom: .75rem;
+    break-inside: avoid;
 }
 
 .card-columns .card:hover .card-img {

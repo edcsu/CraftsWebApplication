@@ -15,7 +15,7 @@
             <div class="card-footer">
                 <small class="text-muted">
                     <button @onclick="(e => SelectProduct(product.ProductId))"
-                            data-toggle="modal" data-target="#productModal" class="btn btn-primary">
+                            data-bs-toggle="modal" data-bs-target="#productModal" class="btn btn-primary">
                         More Info
                     </button>
                 </small>
@@ -24,16 +24,14 @@
     }
 </div>
 
-@if (selectedProduct != null)
-{
-    <div class="modal fade" id="productModal" tabindex="-1" role="dialog" aria-labelledby="productTitle" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered" role="document">
-            <div class="modal-content">
+<div class="modal fade" id="productModal" tabindex="-1" role="dialog" aria-labelledby="productTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            @if (selectedProduct != null)
+            {
                 <div class="modal-header">
                     <h5 class="modal-title" id="productTitle">@selectedProduct.Title</h5>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
                     <div class="card">
@@ -66,10 +64,10 @@
                         }
                     }
                 </div>
-            </div>
+            }
         </div>
     </div>
-}
+</div>
 
 @code {
     Product selectedProduct;
